@@ -66,8 +66,7 @@ int main()
    const long double T = static_cast<long double>(Comb(52,5));
    long int TotalHands = 0;
    map<Hands, long int>::iterator i;
-   for (i=CombTable.begin(); i!=CombTable.end(); ++i)
-   {
+   for (i=CombTable.begin(); i!=CombTable.end(); ++i) {
       TotalHands += (*i).second;
    }
    cout << fixed << showpoint;
@@ -118,33 +117,6 @@ int main()
       << "       "
       << setfill('0') << left  << setw(14) << CombTable [ NoPair        ] / T << endl;
    
-   cout
-      << "Total:            "
-      << setfill(' ') << right << setw( 9) << CombTable [ StraightFlush ]
-                                            + CombTable [ FourOfAKind   ]
-                                            + CombTable [ FullHouse     ]
-                                            + CombTable [ Flush         ]
-                                            + CombTable [ Straight      ]
-                                            + CombTable [ ThreeOfAKind  ]
-                                            + CombTable [ TwoPair       ]
-                                            + CombTable [ Pair          ]
-                                            + CombTable [ NoPair        ]
-      
-      << "       " 
-      
-      << setfill('0') << left  << setw(14) 
-                                           
-                                           << CombTable [ StraightFlush ] / T
-                                            + CombTable [ FourOfAKind   ] / T
-                                            + CombTable [ FullHouse     ] / T
-                                            + CombTable [ Flush         ] / T
-                                            + CombTable [ Straight      ] / T
-                                            + CombTable [ ThreeOfAKind  ] / T
-                                            + CombTable [ TwoPair       ] / T
-                                            + CombTable [ Pair          ] / T
-                                            + CombTable [ NoPair        ] / T << endl;
-   cout 
-      << "52-comb-5:        "
-      << setfill(' ') << right << setw(9) << Comb(52,5) << endl;
+   cout << "Total:              " << TotalHands << endl;
    return 0;
 }

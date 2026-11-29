@@ -7,14 +7,14 @@
 # RULES FOR USING MAKE IN THIS WORKSPACE:
 #
 # 1. In each makefile, set COLLECTION to the name of that program collection. For example, in the makefile in
-#    /d/rhe/src/librh, set COLLECTION to "Robbie Hatley's Library".
+#    /home/aragorn/Github/rhe-cli/src/librh, set COLLECTION to "Robbie Hatley's Library".
 #
 # 2. In each makefile, set EXSUFF to the name of that makefile's folder. For example, in the makefile in
-#    /d/rhe/src/Euler, set EXSUFF to "Euler".
+#    /home/aragorn/Github/rhe-cli/src/Euler, set EXSUFF to "Euler".
 #
 # 3. In each makefile, set a "vpath" for each kind of source-code file present. For example, in "d/rhe/Euler", write:
-#    vpath %.c   /d/rhe/Euler
-#    vpath %.cpp /d/rhe/Euler
+#    vpath %.c   /home/aragorn/Github/rhe-cli/Euler
+#    vpath %.cpp /home/aragorn/Github/rhe-cli/Euler
 #
 # 4. In each makefile, set the following three variables:
 #    ALL        = list of all executable files corresponding to the *.c and *.cpp files in current directory.
@@ -26,8 +26,8 @@
 #    target "all", and since first rule is default rule, "all" should be first rule, so that if you just type
 #    "make", make will "do the right thing" (namely, build everything that needs to be built).
 #
-# 6. Include this file, "/d/rhe/src/maketail", at the bottom of all makefiles, like so:
-#    include /d/rhe/src/maketail
+# 6. Include this file, "/home/aragorn/Github/rhe-cli/src/maketail", at the bottom of all makefiles, like so:
+#    include /home/aragorn/Github/rhe-cli/src/maketail
 #
 # MAKEFILES IN THIS WORKSPACE WILL NOT WORK RIGHT UNLESS THESE RULES ARE OBEYED.
 #
@@ -79,22 +79,19 @@
 #   Tue Jan 18, 2022: Updated paths to start with "/d/", and clarified instructions & comments.
 #   Fri Aug 11, 2023: Updated due to splitting rhe into rhe, rhe2, rhe3.
 #   Sun Feb 02, 2025: Updated for restructuring of "rhe" directories.
+#   Sat Nov 28, 2026: Updated for moving Github from "/d/" to "~".
 
 # ======================================================================================================================
 # SET DIRECTORIES:
 
-   INCDIR    := /d/rhe-cli/include
-   LIBSRCDIR := /d/rhe-cli/src/librh
+   INCDIR    := /home/aragorn/Github/rhe-cli/include
+   LIBSRCDIR := /home/aragorn/Github/rhe-cli/src/librh
+   EXEDIR    := /home/aragorn/Github/rhe-bin/$(EXSUFF)
+   LIBDIR    := /home/aragorn/Github/rhe-lib
 ifeq ($(PLATFORM),Win64)
-   EXEDIR    := /d/rhe-bin/bin_cyg/$(EXSUFF)
-   LIBDIR    := /d/rhe-bin/lib_cyg
    MACROS    := -DPLATFORM_IS_WIN64 -D_GNU_SOURCE
-else ifeq ($(PLATFORM),Linux)
-   EXEDIR    := /d/rhe-bin/bin_lin/$(EXSUFF)
-   LIBDIR    := /d/rhe-bin/lib_lin
-   MACROS    := -DPLATFORM_IS_LINUX -D_GNU_SOURCE
 else
-   $(error Error: Unknown PLATFORM)
+   MACROS    := -DPLATFORM_IS_LINUX -D_GNU_SOURCE
 endif
 
 # Announce platform and directories:
@@ -225,9 +222,11 @@ COMPILE_XA = g++ $(PP) $(WX) $(CXA) $< -o ./$@
 # ======================================================================================================================
 # MAKE ALL (SINCE THIS IS THE FIRST ACTUAL RULE, THIS IS THE DEFAULT RULE):
 
+# To make all programs in a collection that need rebuilding, type "make all".
+
 # (NOTE: Don't set variable "ALL" to all corresponding exe files here, because not all projects even INVOLVE
-# exe files. For example, /d/rhe/src/librh contains cpp files for the building of objects, not programs,
-# and /d/rhe/src/jive contains "*.l" source files which are in lex, which are first compiled by flex to c then
+# exe files. For example, /home/aragorn/Github/rhe-cli/src/librh contains cpp files for the building of objects, not programs,
+# and /home/aragorn/Github/rhe-cli/src/jive contains "*.l" source files which are in lex, which are first compiled by flex to c then
 # compiled by gcc to exe.)
 
 # Make dummy target "all" dependent on $(ALL):
@@ -237,6 +236,8 @@ all: $(ALL)
 
 # ======================================================================================================================
 # MAKE REBUILD:
+
+# To make all programs in a collection unconditionally, type "make rebuild".
 
 # Make each program dependent on Elessar, for rebuild purposes:
 $(ALL): $(Elessar)
@@ -320,7 +321,7 @@ Telcontar:
 # Note: LIBRARY_DEPENDANT_PROGRAMS should be defined in the makefile of each
 # individual project that involves library-dependent programs. But don't set
 # it HERE, because not all project involve library-dependent programs.
-# For example, the /d/rhe/src/librh folder; its source files are for building
+# For example, the /home/aragorn/Github/rhe-cli/src/librh folder; its source files are for building
 # objects, not programs.
 
 # MAKE LIBRARY-DEPENDENT PROGRAMS DEPENDENT ON LIBRARY OBJECTS AND HEADERS:
