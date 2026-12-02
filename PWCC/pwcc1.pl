@@ -71,7 +71,7 @@ Output is to STDOUT and will be each input followed by the corresponding output.
       return @ic;
    }
 
-   # Parse lists of strings:
+   # Parse comma-separated lists:
    sub parse_argv_1 ( @bash_args ) {
       my @args = ();
       foreach my $bash_arg (@bash_args) {
@@ -80,7 +80,7 @@ Output is to STDOUT and will be each input followed by the corresponding output.
       return @args;
    }
 
-   # Parse lists of lists:
+   # Parse comma-separated lists of whitespace-separated lists:
    sub parse_argv_2 ( @bash_args ) {
       my @args = ();
       foreach my $bash_arg (@bash_args) {
@@ -122,6 +122,8 @@ my @arrays = @ARGV ? parse_argv_2(@ARGV) :
 
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 # MAIN BODY OF PROGRAM:
+for my $aref (@arrays) {
+   say '';
    my $vmtu = nan;
    my $mwsc = inf;
    say 'Lists:';
