@@ -5,7 +5,7 @@ use utf8::all;
 my $user  = getlogin;
 sub help {
    print STDERR ((<<"   END_OF_HELP") =~ s/^   //gmr);
-   Welcome to "plasmarc-refresh.pl". This program, will write all of the paths
+   Welcome to "plasmarc-refresh.pl". This program will write all of the paths
    of your desktop background pictures to your Plasma resources file, to greatly
    ease choosing them from the picker without having to manually add each one
    individually.
@@ -15,6 +15,9 @@ sub help {
 
    Tip: This program will only work for you if you also have my scripts
    'list-paths.pl' and 'plasmarc-join.pl' installed on your system.
+
+   Tip: This program will only work for you if you put all of your background
+   pictures in directory "~/Background-Pictures".
 
    Cheers,
    Robbie Hatley,
