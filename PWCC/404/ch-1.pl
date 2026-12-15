@@ -26,7 +26,8 @@ PROBLEM NOTES:
 
 I solve this by first using the "NFD" function from the "Unicode::Normalize" CPAN module to detach any
 combining marks from letters, then I use Perl's "s" operator to remove each vowel and any trailing combining
-marks (if any). That way, this script works with Vietnamese, French, and English.
+marks (if any), then finally I use "NFC" to recompose combining marks back onto letters where possible.
+That way, this script works with Vietnamese, French, and English.
 
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 IO NOTES:
