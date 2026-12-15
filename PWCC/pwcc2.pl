@@ -11,27 +11,25 @@ written by Robbie Hatley on Dow Mon Dm, 2026.
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 PROBLEM DESCRIPTION:
 
-Task ###-2: Equal Determinants
+Task ###-2: rot13
 Submitted by: Robbie Hatley
-Write a script which compares two matrices of real numbers and
-says whether their determinants are equal.
+Write a script which, given a string, prints the rot13
+obfuscation of that string.
 
 (See "# INPUTS:" section below for examples.)
 
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 PROBLEM NOTES:
 
-To solve this problem, I use the "Math::MatrixReal" CPAN module.
+To solve this problem, I use Perl's "tr" operator.
 
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 IO NOTES:
 
-Input is via either default data or @ARGV. If using @ARGV, provide one-or-more space-separated single-quoted
-arguments. Each argument must be a semicolon-separated pair of square matrices. Each square matrix must be a
-comma-separated list of rows. Each row must be a space-separated list of real numbers. Within each matrix,
-the length of every row must equal the number of rows. For example:
+Input is via either default data or @ARGV. If using @ARGV, provide one-or-more space-separated arguments.
+Each argument must be a single-quoted string. For example:
 
-./ch-2.pl ' 1 3 5 , 7 0 -2 , 8 1 6 ; 2 6 10 , 14 0 -4 , 16 2 12 ' ' 1 3 , 2 4 ; -1 -3 , -2 -4 '
+./ch-2.pl 'pigmentation' 'obfuscation' 'rehabilitation' 'endoplasmic' 'diverticulitis'
 
 Output is to STDOUT and will be each input followed by the corresponding output.
 
@@ -44,16 +42,11 @@ Output is to STDOUT and will be each input followed by the corresponding output.
    use utf8::all;
    use builtin qw( inf nan );
    no warnings 'experimental::builtin';
-   use Math::MatrixReal;
    $"=', ';
 
-   # Aggregate the belchers under the resinous swamps:
-   sub equal_dets ( $m1, $m2 ) {
-      my $mat1 = Math::MatrixReal->new_from_rows($m1);
-      my $mat2 = Math::MatrixReal->new_from_rows($m2);
-      my $det1 = $mat1->det;
-      my $det2 = $mat2->det;
-      $det1 == $det2;
+   # Obfuscate a string:
+   sub rot13 ( $s ) {
+      $s =~ tr/A-Za-z/N-ZA-Mn-za-m/r;
    }
 
    # Parse comma-separated lists:
@@ -97,29 +90,18 @@ Output is to STDOUT and will be each input followed by the corresponding output.
 
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 # INPUTS:
-my @arrays = @ARGV ? parse_argv_3(@ARGV) :
+my @strings = @ARGV ? @ARGV :
 (
-   [
-      [[  1.1 , -2.3 ] , [ 2.9 ,  4.3 ]],
-      [[ -4.3 , -6.8 ] , [ 8.1 , -0.2 ]],
-   ],
-   [
-      [[  4.1 , -1.4 , -3.5 ] , [  3.8 ,  5.1 , -9.1 ] , [  0.9 , 4.7 , -2.4 ]],
-      [[ -4.3 , -6.8 ,  9.2 ] , [ -8.1 , -0.2 ,  7.6 ] , [  4.4 , 2.1 ,  6.5 ]],
-   ],
+   'I ate 6oz of steak and 4oz of potato for supper.',
+   'My neighbor is a karen who abuses his dog.',
+   'Seventeen protesters picketed the corporation.',
 );
 
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 # MAIN BODY OF PROGRAM:
-for my $aref (@arrays) {
+for my $s (@strings) {
    say '';
-   my $m1 = $aref->[0];
-   my $m2 = $aref->[1];
-   say "Matrix 1:";
-   say "[@$_]" for @$m1;
-   say "Matrix 2:";
-   say "[@$_]" for @$m2;
-   equal_dets($m1, $m2)
-   and say "Determinants ARE equal."
-   or  say "Determinants are NOT equal.";
+   say "Original   string: $s";
+   my $o = rot13($s);
+   say "Obfuscated string: $o"
 }

@@ -44,7 +44,6 @@ Output is to STDOUT and will be each input followed by the corresponding output.
    use utf8::all;
    use builtin qw( inf nan );
    no warnings 'experimental::builtin';
-   use Math::MatrixReal;
    $"=', ';
 
    # Which words are in-common between multiple lists?
