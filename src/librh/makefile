@@ -12,7 +12,7 @@
 #    Thu Feb 27, 2025 - Corrected vpaths.
 
 # Set collection name:
-COLLECTION := Robbie Hatley\'s Library
+COLLECTION := Robbie Hatley’s Library
 
 # Set the exe directory suffix (dummy; not actually used because we're not making executables):
 EXSUFF := librh

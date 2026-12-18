@@ -80,14 +80,17 @@
 #   Fri Aug 11, 2023: Updated due to splitting rhe into rhe, rhe2, rhe3.
 #   Sun Feb 02, 2025: Updated for restructuring of "rhe" directories.
 #   Sat Nov 28, 2026: Updated for moving Github from "/d/" to "~".
+#   Fri Dec 18, 2026: Now using "$(HOME)" instead of "/home/aragorn",
+#                     and "$(HOME)/rhe-bin" instead of "$(HOME)/Github/rhe-bin",
+#                     and "$(HOME)/rhe-lib" instead of "$(HOME)/Github/rhe-bin".
 
 # ======================================================================================================================
 # SET DIRECTORIES:
 
-   INCDIR    := /home/aragorn/Github/rhe-cli/include
-   LIBSRCDIR := /home/aragorn/Github/rhe-cli/src/librh
-   EXEDIR    := /home/aragorn/Github/rhe-bin/$(EXSUFF)
-   LIBDIR    := /home/aragorn/Github/rhe-lib
+   INCDIR    := ../../../rhe-cli/include
+   LIBSRCDIR := ../../../rhe-cli/src/librh
+   EXEDIR    := $(HOME)/rhe-bin/$(EXSUFF)
+   LIBDIR    := $(HOME)/rhe-lib
 ifeq ($(PLATFORM),Win64)
    MACROS    := -DPLATFORM_IS_WIN64 -D_GNU_SOURCE
 else
@@ -136,6 +139,7 @@ $(LIB)(rhregex.o)
 
 # C Header Files:
 HEADERS_C :=             \
+$(INCDIR)/namegen.h      \
 $(INCDIR)/rhdefines.h    \
 $(INCDIR)/rhmathc.h      \
 $(INCDIR)/rhutilc.h      \
@@ -231,28 +235,34 @@ COMPILE_XA = g++ $(PP) $(WX) $(CXA) $< -o ./$@
 
 # Make dummy target "all" dependent on $(ALL):
 all: $(ALL)
-	@echo $(COLLECTION) Program Collection is up to date.
-
+	@echo Finished processing $(COLLECTION) program collection.
+	@echo ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # ======================================================================================================================
 # MAKE REBUILD:
 
 # To make all programs in a collection unconditionally, type "make rebuild".
 
-# Make each program dependent on Elessar, for rebuild purposes:
-$(ALL): $(Elessar)
-# (Normally, Elessar remains undefined, so this does nothing. HOWEVER, see below.)
+# If user requested "rebuild", summon Elessar:
+ifneq ($(filter rebuild,$(MAKECMDGOALS)),)
+   Elessar := Telcontar
+endif
 
-# And the same for library objects:
+# Make each program dependent on Elessar:
+$(ALL): $(Elessar)
+
+# Force rebuilding library objects only in the library directory:
+ifeq ($(EXSUFF),librh)
 $(LIBRARY_OBJECTS_C): $(Elessar)
 $(LIBRARY_OBJECTS_X): $(Elessar)
+endif
 
-# When user types "make rebuild", recursively invoke make with Elessar set to
-# Telcontar:
-rebuild:
-	make all Elessar=Telcontar
+# Rebuild everything:
+rebuild: all
+
 Telcontar:
 	@echo Elessar, Elessar, why do thy kinfolk wander afar?
+
 # Since Telcontar is not the name of an actual file, make considers it to be  perpetually
 # more "up-to-date" than any target it is a prerequisite of; hence if a makefile including
 # this maketail specifies "$(Elessar)" as a prerequisite of all targets, and if a user
@@ -392,4 +402,3 @@ $(LIB)(rhregex.o) : $(LIBSRCDIR)/rhregex.cpp
 	$(LIB_OBJECT_BUILD_AND_ARCHIVE_X)
 	@echo rhregex.o is now updated and archived.
 	@echo ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-

@@ -1,33 +1,33 @@
 # Jive Makefile
 # Written by Robbie Hatley.
 # Edit history:
-#    Mon Aug 25, 1997: Written (by original author of Jive collection).
-#    Sun Feb 21, 2016: Removed makehead and make-all-list (both now subsumed into maketail).
-#    Sun Jan 07, 2018: Changed paths for new location of rhe at "D:\rhe".
-#    Tue Jan 23, 2018: Added   ".INTERMEDIATE:" line for the 3 c files compile by flex from lex files.
-#    Sat Jan 08, 2022: Updated for Linux. This directory is tricky. I can't use maketail because under
-#                      Linux, I can't include -lfl without causing errors in programs that DON'T use
-#                      Flex, and I can't NOT include it on programs that DO use Flex. So I'm importing
-#                      a lot of stuff from maketail into this file instead.
-#    Sat Aug 06, 2022: I changed EXEDIR to point to the currently-correct locations.
-#    Sun Feb 02, 2025: Changed exe dir location from "/d/rhe2" to "/d/rhe-bin".
+#    Mon Aug 25, 1997 - Written (by original author of Jive collection).
+#    Sun Feb 21, 2016 - Removed makehead and make-all-list (both now subsumed into maketail).
+#    Sun Jan 07, 2018 - Changed paths for new location of rhe at "D:\rhe".
+#    Tue Jan 23, 2018 - Added   ".INTERMEDIATE:" line for the 3 c files compile by flex from lex files.
+#    Sat Jan 08, 2022 - Updated for Linux. This directory is tricky. I can't use maketail because under
+#                       Linux, I can't include -lfl without causing errors in programs that DON'T use
+#                       Flex, and I can't NOT include it on programs that DO use Flex. So I'm importing
+#                       a lot of stuff from maketail into this file instead.
+#    Sat Aug 06, 2022 - I changed EXEDIR to point to the currently-correct locations.
+#    Sun Feb 02, 2025 - Changed exe dir location from "/d/rhe2" to "/d/rhe-bin".
+#    Fri Dec 18, 2026 - Changed exe dir location from "/d/rhe-bin" to "$(HOME)/rhe-bin/jive".
 
 # Set vpath directories so that make can find the files it needs:
 vpath %.c      .
 vpath %.cism   .
 vpath %.cpp    .
 vpath %.cppism .
-vpath %.h      ../../include /usr/include
-vpath %.hpp    ../../include /usr/include
+vpath %.h      ../../../rhe-cli/include /usr/include
+vpath %.hpp    ../../../rhe-cli/include /usr/include
 
 # Set PLATFORM, EXEDIR, MACROS, and ALL:
+   EXEDIR   := $(HOME)/rhe-bin/jive
 ifeq ($(PLATFORM),Win64)
-   EXEDIR   := /d/rhe-bin/bin_cyg/jive
    MACROS   := -DPLATFORM_IS_WIN64 -D_GNU_SOURCE
    ALL      := piglatin.exe chef.exe jive.exe valspeak.exe
    EXEPATHS := $(EXEDIR)/piglatin.exe $(EXEDIR)/chef.exe $(EXEDIR)/jive.exe $(EXEDIR)/valspeak.exe
 else ifeq ($(PLATFORM),Linux)
-   EXEDIR   := /d/rhe-bin/bin_lin/jive
    MACROS   := -DPLATFORM_IS_LINUX -D_GNU_SOURCE
    ALL      := piglatin chef jive valspeak
    EXEPATHS := $(EXEDIR)/piglatin $(EXEDIR)/chef $(EXEDIR)/jive $(EXEDIR)/valspeak

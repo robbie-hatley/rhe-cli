@@ -1,6 +1,6 @@
-# Utilities Directory Make File
+# Utilities Make File
 # Written by Robbie Hatley on Sun. Dec. 01, 2002.
-# Edited:
+# Edit history::
 #    Mon Jul 19, 2004
 #    Sat Jan 08, 2005
 #    Wed Mar 02, 2005
@@ -16,7 +16,8 @@
 #                       "/cygdrive/c/E/" to "T:\E:\".)
 #    Sun Dec 19, 2010 - Added "find-spacey-file-names.exe".
 #    Sun Oct 15, 2017 - Changed paths because rhe is now /rhe and ~ .
-#    Sat Jan 08, 2022: Updated for Linux.
+#    Sat Jan 08, 2022 - Updated for Linux.
+#    Fri Dec 18, 2026 - Changed to "../../" syntax.
 
 # Set collection name:
 COLLECTION := Utility
@@ -35,9 +36,9 @@ vpath %.hpp    ../../include /usr/include
 # ALL        = list of all *.exe files corresponding to the *.c and *.cpp files in current directory.
 # C_PROGRAMS = list of all *.exe files corresponding to the *.c           files in current directory.
 # X_PROGRAMS = list of all *.exe files corresponding to the         *.cpp files in current directory.
-ALL        = $(shell make-all-list.pl)
-C_PROGRAMS = $(shell make-c-list.pl)
-X_PROGRAMS = $(shell make-x-list.pl)
+ALL        = $(shell ../../scripts/util/make-all-list.pl)
+C_PROGRAMS = $(shell ../../scripts/util/make-c-list.pl)
+X_PROGRAMS = $(shell ../../scripts/util/make-x-list.pl)
 
 #  ******************************************************************************
 #  *                                                                            *

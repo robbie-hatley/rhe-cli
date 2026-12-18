@@ -10,6 +10,7 @@
 #    2016-02-21 Removed makehead and make-all-list (both now subsumed into maketail).
 #    2017-10-15 Changed paths because rhe is now /rhe and ~ .
 #    Sat Jan 08, 2022: Updated for Linux.
+#    Thu Dec 18, 2026 - Changed to "../../" syntax.
 
 # Set collection name:
 COLLECTION := Math
@@ -28,9 +29,9 @@ vpath %.hpp    ../../include /usr/include
 # ALL        = list of all *.exe files corresponding to the *.c and *.cpp files in current directory.
 # C_PROGRAMS = list of all *.exe files corresponding to the *.c           files in current directory.
 # X_PROGRAMS = list of all *.exe files corresponding to the         *.cpp files in current directory.
-ALL        = $(shell make-all-list.pl)
-C_PROGRAMS = $(shell make-c-list.pl)
-X_PROGRAMS = $(shell make-x-list.pl)
+ALL        = $(shell ../../scripts/util/make-all-list.pl)
+C_PROGRAMS = $(shell ../../scripts/util/make-c-list.pl)
+X_PROGRAMS = $(shell ../../scripts/util/make-x-list.pl)
 
 #  ******************************************************************************
 #  *                                                                            *

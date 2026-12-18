@@ -1,11 +1,12 @@
-# Games Directory Make File
+# Games Make File
 # Written by:   Robbie Hatley
 # Edit history:
 #    ??? Jul 18, 2004 - Wrote it.
 #    ??? Jul 19, 2004 - Edited.
 #    Sun Feb 21, 2016 - Removed makehead and make-all-list (both now subsumed into maketail).
 #    Thu Feb 15, 2018 - Corrected paths because rhe is now directly in / .
-#    Sat Jan 08, 2022: Updated for Linux.
+#    Sat Jan 08, 2022 - Updated for Linux.
+#    Thu Dec 18, 2026 - Changed to "../../" syntax.
 
 # Set collection name:
 COLLECTION := Games
@@ -24,9 +25,9 @@ vpath %.hpp    ../../include /usr/include
 # ALL        = list of all *.exe files corresponding to the *.c and *.cpp files in current directory.
 # C_PROGRAMS = list of all *.exe files corresponding to the *.c           files in current directory.
 # X_PROGRAMS = list of all *.exe files corresponding to the         *.cpp files in current directory.
-ALL        = $(shell make-all-list.pl)
-C_PROGRAMS = $(shell make-c-list.pl)
-X_PROGRAMS = $(shell make-x-list.pl)
+ALL        = $(shell ../../scripts/util/make-all-list.pl)
+C_PROGRAMS = $(shell ../../scripts/util/make-c-list.pl)
+X_PROGRAMS = $(shell ../../scripts/util/make-x-list.pl)
 
 #  ******************************************************************************
 #  *                                                                            *
