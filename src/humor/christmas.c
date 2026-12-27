@@ -1,3 +1,11 @@
+
+/*******************************************************************\
+ * christmas.c
+ * Copyright 1988, Ian Phillips.
+ * Winner of 1988 "Obfuscated C" contest.
+ * Compile with "gcc -std=c90 christmas.c -o christmas".
+\*******************************************************************/
+
 #include <stdio.h>
 main(t,_,a)char *a;{return!0<t?t<3?main(-79,-13,a+main(-87,1-_,
 main(-86, 0, a+1 )+a)):1,t<_?main(t+1, _, a ):3,main ( -94, -27+t, a

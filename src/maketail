@@ -82,7 +82,8 @@
 #   Sat Nov 28, 2026: Updated for moving Github from "/d/" to "~".
 #   Fri Dec 18, 2026: Now using "$(HOME)" instead of "/home/aragorn",
 #                     and "$(HOME)/rhe-bin" instead of "$(HOME)/Github/rhe-bin",
-#                     and "$(HOME)/rhe-lib" instead of "$(HOME)/Github/rhe-bin".
+#                     and "$(HOME)/rhe-lib" instead of "$(HOME)/Github/rhe-lib".
+#   Sun Dec 27, 2026: Now using "-Wpedantic". Set standards to 23 and optimization to "-O3".
 
 # ======================================================================================================================
 # SET DIRECTORIES:
@@ -157,40 +158,41 @@ $(INCDIR)/rhbitmap.hpp
 PP = -I $(INCDIR) $(MACROS)
 
 # C warning flags:
-WC := -Wall -Wextra -Wfloat-equal -Wshadow -Wcast-qual \
+WC := -Wpedantic -Wall -Wextra -Wfloat-equal -Wshadow -Wcast-qual \
    -Wcast-align -Wconversion -Wcomments -Wundef -Wunused-macros \
    -Wold-style-definition -Wnested-externs
 
 # C++ warning flags:
-WX := -Wall -Wextra -Wfloat-equal -Wshadow -Wcast-qual \
+WX := -Wpedantic -Wall -Wextra -Wfloat-equal -Wshadow -Wcast-qual \
    -Wcast-align -Wconversion -Wcomments -Wundef -Wunused-macros \
    -Wold-style-cast -Woverloaded-virtual -Wno-deprecated-declarations
 
-# C and C++ compilation flags. -Os optimizes for smallest size, and -s also
-# decreases size by stripping-away the symbol table. I'm commenting-out
-# standard selection, becuase it's already defaulting to gnu11 & gnu++14
-# as of Feb 7, 2020:
+# C and C++ compilation flags.
+# "-O2" gives high optimization, while "-Og" is better for debugging.
+# "-s" decreases size by stripping-away the symbol table.
 ifdef DEBUG
-  CCE := -finput-charset=UTF-8 -fextended-identifiers -g -Og -std=gnu23   -fsanitize=address
-  CXE := -finput-charset=UTF-8 -fextended-identifiers -g -Og -std=gnu++23 -fsanitize=address
+  CCE := -finput-charset=UTF-8 -fextended-identifiers -std=gnu23   -Og -g -fsanitize=address -fno-omit-frame-pointer
+  CXE := -finput-charset=UTF-8 -fextended-identifiers -std=gnu++23 -Og -g -fsanitize=address -fno-omit-frame-pointer
 else
-  CCE := -finput-charset=UTF-8 -fextended-identifiers -s -Ofast -std=gnu23
-  CXE := -finput-charset=UTF-8 -fextended-identifiers -s -O2    -std=gnu++23
+  CCE := -finput-charset=UTF-8 -fextended-identifiers -std=gnu23   -O3 -s
+  CXE := -finput-charset=UTF-8 -fextended-identifiers -std=gnu++23 -O3 -s
 endif
 
-# C & C++ Library compilation flags (DON'T strip symbol table, compile to object, DON'T link):
+# C & C++ Library compilation flags.
+# "-O2" gives high optimization, while "-Og" is better for debugging.
+# DON'T strip symbol table. Compile to object; DON'T link.
 ifdef DEBUG
-  CCL := -finput-charset=UTF-8 -std=gnu23   -c -g -Og
-  CXL := -finput-charset=UTF-8 -std=gnu++23 -c -g -Og
+  CCL := -finput-charset=UTF-8 -fextended-identifiers -std=gnu23   -Og -c -g -fsanitize=address -fno-omit-frame-pointer
+  CXL := -finput-charset=UTF-8 -fextended-identifiers -std=gnu++23 -Og -c -g -fsanitize=address -fno-omit-frame-pointer
 else
-  CCL := -finput-charset=UTF-8 -std=gnu23   -c -Ofast
-  CXL := -finput-charset=UTF-8 -std=gnu++23 -c -O2
+  CCL := -finput-charset=UTF-8 -fextended-identifiers -std=gnu23   -O3 -c
+  CXL := -finput-charset=UTF-8 -fextended-identifiers -std=gnu++23 -O3 -c
 endif
 
 # C & C++ Assembly compilation flags (compile to assembly language, don't run assembler,
 # don't run linker, don't strip symbol table, and don't optimize):
-  CCA := -finput-charset=UTF-8 -std=gnu17   -S
-  CXA := -finput-charset=UTF-8 -std=gnu++17 -S
+  CCA := -finput-charset=UTF-8 -fextended-identifiers -std=gnu23   -S -fverbose-asm
+  CXA := -finput-charset=UTF-8 -fextended-identifiers -std=gnu++23 -S -fverbose-asm
 
 # Library directories flags (tells the linker what directories to look in to find libraries):
 LIBDIRS := -L$(LIBDIR) -L/lib -L/usr/lib
