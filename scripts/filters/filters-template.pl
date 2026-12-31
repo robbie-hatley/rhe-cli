@@ -143,7 +143,7 @@ sub BLAT ( $string ) {
 sub help {
    print STDERR ((<<"   END_OF_HELP") =~ s/^   //gmr);
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Introduction:
 
    Welcome to "$pname". This program does blah blah blah to a copy of the input
@@ -151,13 +151,13 @@ sub help {
    via STDIN and all output is via STDOUT. Use of pipes and/or redirects to
    channel text flow is highly recommended.
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Command lines:
 
    $pname -h | --help                      (to print this help and exit)
    $pname [options] [Arg1] [Arg2] [Arg3]   (to [perform function] )
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Description of Options:
 
    Option:            Meaning:
@@ -176,7 +176,7 @@ sub help {
 
    All options not listed above are ignored.
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Description of Arguments:
 
    [If your program will use arguments, describe here what they do.]

@@ -373,20 +373,20 @@ sub stats {
 sub help {
    print STDERR ((<<"   END_OF_HELP") =~ s/^   //gmr);
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Introduction:
 
    Welcome to "$pname". This program does blah blah blah
    to all files in the current directory (and all subdirectories if a -r or
    --recurse option is used).
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Command lines:
 
    $pname -h | --help                      (to print this help and exit)
    $pname [options] [Arg1] [Arg2] [Arg3]   (to [perform function] )
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Description of Options:
 
    Option:            Meaning:
@@ -414,7 +414,7 @@ sub help {
 
    All options not listed above are ignored.
 
-   -------------------------------------------------------------------------------
+   ───────────────────────────────────────────────────────────────────────────────
    Description of Arguments:
 
    In addition to options, this program can take 0, 1, or 2 optional arguments.
