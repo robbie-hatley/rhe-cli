@@ -22,6 +22,8 @@ str[0..i] and str[(i + 1)..(n - 1)]
 that have equal scores. The score of a string is the sum of the
 positions of its characters in the alphabets: a=1, b=2 etc.
 
+(See "# INPUTS:" section below for examples.)
+
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 PROBLEM NOTES:
 
